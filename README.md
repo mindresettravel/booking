@@ -1,24 +1,28 @@
-# Mind Reset Travel — Tour Booking Website
+# Mind Reset Travel — Tour Package Booking
 
-This repository contains the static customer booking website for Mind Reset Travel, connected to the existing Supabase project.
+Customer booking website code is in `index.html`. It connects to the existing Supabase project and supports six stable booking page slots via `?page=1` through `?page=6`.
 
-## Pages
-- Customer booking: `?page=1` through `?page=6`
-- Admin panel: `?admin=1`
+## Deployment
+A GitHub Actions workflow is included at `.github/workflows/pages.yml`. It builds and publishes the repository root to GitHub Pages when a workflow run is triggered by a push to `main` or manually from Actions.
 
-## Stack
-- GitHub Pages for static hosting
-- Supabase Database, Auth, Row Level Security and Edge Functions
+Expected URL after a successful Pages deployment:
+https://mindresettravel.github.io/booking/
 
-## Before launch
-1. Configure Supabase Auth and create an admin user.
-2. Add that user's UUID to `public.admin_users` with role `admin`.
-3. Add tour packages, buses, seats and departures in Supabase Table Editor.
-4. Test a booking and verify payment manually against the actual merchant account.
-5. Enable GitHub Pages from Settings → Pages, branch `main`, folder `/ (root)`.
+## Existing backend
+- Supabase project: `kyscotvdhnlxujldgxrs`
+- Edge Function: `create-tour-booking`
+- Browser code uses the public publishable key only. Never add service-role or secret keys to this repository.
 
-## Payment and invoice notes
-Payment status is not automatically successful from a screenshot or transaction suffix. Admin must verify receipt in the actual bKash/Nagad/Bank merchant account. This initial version provides an Admin-side PDF download. Automatic Google Drive filing and customer email delivery are not configured yet.
+## Required launch setup
+The current Supabase tables are empty. Before taking real customer bookings:
+1. Add active packages to `public.tour_packages` and set `booking_page_no` to 1–6.
+2. Add buses and seats to `public.buses` and `public.bus_seats`.
+3. Add open dates to `public.departures`.
+4. Create an Admin user in Supabase Authentication and insert that Auth user's UUID into `public.admin_users`.
+5. Test a booking end-to-end.
 
-## Security
-Never commit Supabase service-role or secret keys. `config.js` must contain only the public publishable key. The old Apps Script project and spreadsheet remain separate and are not changed by this repository.
+## Payment notes
+Payment information submitted by customers is a claim only. An admin must verify the transaction in the actual bKash/Nagad/Bank merchant account before confirming a booking. No live merchant payment API is connected.
+
+## Not included yet
+Automatic invoice email, Google Drive invoice storage, payment gateway integration, and a complete payment-verification dashboard are not enabled in this version. The old Apps Script and Google Sheet are separate and remain untouched.
