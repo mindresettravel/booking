@@ -26,3 +26,6 @@ Payment information submitted by customers is a claim only. An admin must verify
 
 ## Not included yet
 Automatic invoice email, Google Drive invoice storage, payment gateway integration, and a complete payment-verification dashboard are not enabled in this version. The old Apps Script and Google Sheet are separate and remain untouched.
+
+
+Deployment workflow is configured to publish the site from the main branch.
