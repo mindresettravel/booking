@@ -35,7 +35,7 @@
 <div class="actions"><button id="submit" class="btn" disabled>Confirm Booking</button></div></section>
 <div id="result" class="notice hidden"></div>
 <section class="admin"><h2>Admin Login</h2><div id="loginbox"><div class="grid"><div class="field"><label>Admin Email</label><input id="adminemail" type="email"></div><div class="field"><label>Password</label><input id="adminpass" type="password"></div></div><div class="actions" style="margin-top:12px"><button id="login" class="btn dark">Login</button></div></div><div id="adminpanel" class="hidden"><div class="actions"><button id="refresh" class="btn secondary">Refresh Bookings</button><button id="logout" class="btn red">Logout</button></div><div id="adminlist" class="tablewrap" style="margin-top:14px"></div></div></section>
-</div><div class="footer">© <span id="year"></span> Mind Reset Travel · <a href="https://www.mindresettravels.com" target="_blank" rel="noopener">www.mindresettravels.com</a> · WhatsApp: +880 1516-555850 · <a href="mailto:info@mindresettravels.com">info@mindresettravels.com</a> · <a href="mailto:contact@mindresettravels.com">contact@mindresettravels.com</a></div></main>
+</div><div class="footer">© <span id="year"></span> Mind Reset Travel · <a href="https://www.mindresettravels.com" target="_blank" rel="noopener">www.mindresettravels.com</a> · WhatsApp: +880 1516-555850 · <a href="mailto:info@mindresettravels.com">info@mindresettravels.com</a> · <a href="mailto:contact@mindresettravels.com">contact@mindresettravels.com</a><div id="companyDetails" style="margin-top:8px"></div></div></main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 const SUPABASE_URL='https://kyscotvdhnlxujldgxrs.supabase.co';
@@ -64,5 +64,7 @@ async function updateBooking(id,status){const {error}=await sb.from('bookings').
 async function adminLogout(){await sb.auth.signOut();adminUser=null;$('adminpanel').classList.add('hidden');$('loginbox').classList.remove('hidden')}
 $('departure').onchange=e=>chooseDeparture(e.target.value);$('submit').onclick=submitBooking;$('login').onclick=adminLogin;$('refresh').onclick=loadAdmin;$('logout').onclick=adminLogout;$('year').textContent=new Date().getFullYear();
 loadPackages().catch(e=>alertBox('প্যাকেজ লোড হয়নি: '+e.message,'error'));
+
+try{const {data:profile}=await sb.from('company_profile').select('company_name,ceo_name,coo_name,contact_phone,contact_email,website').eq('id',true).maybeSingle();if(profile){const el=document.getElementById('companyDetails');if(el)el.textContent=profile.company_name+' · CEO: '+profile.ceo_name+' · COO: '+profile.coo_name+' · '+profile.contact_phone+' · '+profile.contact_email;}}catch(e){console.warn('Company profile unavailable',e)}
 </script>
 </body></html>
