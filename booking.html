@@ -35,7 +35,7 @@
 <div class="actions"><button id="submit" class="btn" disabled>Confirm Booking</button></div></section>
 <div id="result" class="notice hidden"></div>
 <section class="admin"><h2>Admin Login</h2><div id="loginbox"><div class="grid"><div class="field"><label>Admin Email</label><input id="adminemail" type="email"></div><div class="field"><label>Password</label><input id="adminpass" type="password"></div></div><div class="actions" style="margin-top:12px"><button id="login" class="btn dark">Login</button></div></div><div id="adminpanel" class="hidden"><div class="actions"><button id="refresh" class="btn secondary">Refresh Bookings</button><button id="logout" class="btn red">Logout</button></div><div id="adminlist" class="tablewrap" style="margin-top:14px"></div></div></section>
-</div><div class="footer">© <span id="year"></span> Mind Reset Travel · <a href="https://www.mindresettravels.com" target="_blank" rel="noopener">www.mindresettravels.com</a> · +880 1516-555850</div></main>
+</div><div class="footer">© <span id="year"></span> Mind Reset Travel · <a href="https://www.mindresettravels.com" target="_blank" rel="noopener">www.mindresettravels.com</a> · WhatsApp: +880 1516-555850 · <a href="mailto:info@mindresettravels.com">info@mindresettravels.com</a> · <a href="mailto:contact@mindresettravels.com">contact@mindresettravels.com</a></div></main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 const SUPABASE_URL='https://kyscotvdhnlxujldgxrs.supabase.co';
@@ -44,7 +44,7 @@ const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let packages=[],departures=[],selectedPackage=null,selectedDeparture=null,seats=[],booked=new Set(),chosen=new Set(),adminUser=null;
 const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
-function renderPayInfo(){const m=$('method').value;$('payinfo').textContent=m==='bank'?'Bank Payment\\nBank Name: City Bank\\nAccount Name: APURBO AHMED\\nAccount Number: 2184744635001\\nBranch District: DHAKA-NORTH\\nBranch Name: KARWAN BAZAR (DHAKA)\\nRouting Number: 225262531':'Payment Number ('+(m==='bkash'?'bKash':'Nagad')+' Personal): 01516555850';}
+function renderPayInfo(){const m=$('method').value;const bank=m==='bank';const number=bank?'2184744635001':'01516555850';const title=bank?'Bank Payment':'Personal Payment · '+(m==='bkash'?'bKash':'Nagad');$('payinfo').innerHTML='<strong>'+title+'</strong><div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span style="font-weight:800;flex:1">'+number+'</span><button type="button" class="btn dark" id="copyPay">Tap to Copy</button></div>'+(bank?'<div>Bank Name: City Bank<br>Account Name: APURBO AHMED<br>Branch District: DHAKA-NORTH<br>Branch Name: KARWAN BAZAR (DHAKA)<br>Routing Number: 225262531</div>':'');$('copyPay').onclick=()=>{navigator.clipboard.writeText(number).then(()=>alert('Copied: '+number)).catch(()=>alert('Copy failed. Please copy manually.'))};}
 $('method').onchange=renderPayInfo;renderPayInfo();
 function alertBox(msg,type='notice'){const el=$('alert');el.className=type;el.textContent=msg;el.classList.remove('hidden');}
 function clearAlert(){$('alert').classList.add('hidden')}
