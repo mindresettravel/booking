@@ -1,2 +1,7 @@
+/ /admin.html 302
 /join-the-trip1 /booking.html?page=1 200
 /join-the-trip2 /booking.html?page=2 200
+/join-the-trip3 /booking.html?page=3 200
+/join-the-trip4 /booking.html?page=4 200
+/join-the-trip5 /booking.html?page=5 200
+/join-the-trip6 /booking.html?page=6 200
