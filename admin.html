@@ -2,16 +2,23 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#14243a;font-family:'Hind Siliguri',sans-serif}.wrap{max-width:1000px;margin:auto;padding:20px}.head{background:#071b35;color:white;padding:22px;border-radius:16px}.head h1{margin:0}.panel{background:#fff;border:1px solid #e5ebf1;border-radius:16px;padding:20px;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.slot{border:1px solid #e5ebf1;border-radius:14px;padding:15px}.slot h3{margin:0 0 12px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-weight:600;font-size:14px}.field input,.field textarea{width:100%;padding:10px;border:1px solid #d7e0e9;border-radius:9px;font:inherit}.preview{height:130px;background:#eef3f6;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#64748b}.preview img{width:100%;height:100%;object-fit:cover}.btn{background:#16a36a;color:white;border:0;border-radius:9px;padding:11px 17px;font:700 15px inherit;cursor:pointer}.btn.dark{background:#071b35}.hidden{display:none!important}.msg{padding:12px;border-radius:9px;background:#edf7f0;margin:12px 0}.muted{color:#68778a;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:14px}}
 </style></head><body><main class="wrap"><header class="head"><h1>Mind Reset Travel — Admin Settings</h1><div>৬টি Tour Package Slot-এর Title, Image, Description ও Price পরিবর্তন করুন।</div></header><section class="panel" id="loginbox"><h2>Admin Login</h2><div class="grid"><div class="field"><label>Email</label><input id="email" type="email"></div><div class="field"><label>Password</label><input id="password" type="password"></div></div><button class="btn dark" id="login">Login</button><p class="muted">শুধু অনুমোদিত Admin account দিয়ে প্রবেশ করা যাবে।</p></section><section class="panel hidden" id="editor"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>৬টি Slot Settings</h2><button class="btn dark" id="logout">Logout</button></div><div id="message" class="msg hidden"></div><section class="panel" style="margin:16px 0;background:#f8fbfd"><h2>Admin: Reserve Seats</h2><p class="muted">কাস্টমারের হয়ে Admin নিজে Seat বুক করে রাখতে পারবেন।</p><div class="grid"><div class="field"><label>Departure</label><select id="reserveDeparture"><option value="">Select departure</option></select></div><div class="field"><label>Customer Name</label><input id="reserveName"></div><div class="field"><label>Mobile Number</label><input id="reserveMobile"></div><div class="field"><label>Email (optional)</label><input id="reserveEmail" type="email"></div><div class="field"><label>Address</label><input id="reserveAddress"></div><div class="field"><label>Amount Paid (optional)</label><input id="reservePaid" type="number" min="0" value="0"></div></div><div class="field"><label>Choose Seats (up to 10)</label><div id="reserveSeats" class="grid"></div></div><div id="reservePassengers"></div><button class="btn" id="reserveSave">Save Admin Booking</button><div id="reserveMessage" class="msg hidden"></div></section>
 <section class="panel" style="margin-top:18px">
-<h2>Company Profile Settings</h2><p class="muted">CEO, COO ও Contact Information পরিবর্তন করুন।</p>
+<h2>Company & Leadership Profile Settings</h2><p class="muted">Customer-এর Thank You page-এ CEO ও COO-এর তথ্য এবং Profile Picture দেখাবে। ছবি পরে এখান থেকে Upload করতে পারবেন।</p>
 <div class="grid">
 <div class="field"><label>Company Name</label><input id="profileCompany"></div>
-<div class="field"><label>CEO Name</label><input id="profileCeo"></div>
-<div class="field"><label>COO Name</label><input id="profileCoo"></div>
 <div class="field"><label>Contact Phone</label><input id="profilePhone"></div>
 <div class="field"><label>Contact Email</label><input id="profileEmail" type="email"></div>
 <div class="field"><label>Website</label><input id="profileWebsite"></div>
-</div><button class="btn" id="saveProfile">Save Company Profile</button>
+<div class="field"><label>CEO Name</label><input id="profileCeo"></div>
+<div class="field"><label>CEO Email</label><input id="profileCeoEmail" type="email"></div>
+<div class="field"><label>CEO Phone</label><input id="profileCeoPhone"></div>
+<div class="field"><label>CEO Profile Picture</label><input id="profileCeoPhoto" type="file" accept="image/png,image/jpeg,image/webp"><img id="profileCeoPreview" style="width:76px;height:76px;object-fit:cover;border-radius:50%"></div>
+<div class="field"><label>COO Name</label><input id="profileCoo"></div>
+<div class="field"><label>COO Email</label><input id="profileCooEmail" type="email"></div>
+<div class="field"><label>COO Phone</label><input id="profileCooPhone"></div>
+<div class="field"><label>COO Profile Picture</label><input id="profileCooPhoto" type="file" accept="image/png,image/jpeg,image/webp"><img id="profileCooPreview" style="width:76px;height:76px;object-fit:cover;border-radius:50%"></div>
+</div><button class="btn" id="saveProfile">Save Company & Leadership Profiles</button>
 </section>
+<section class="panel"><h2>Admin Email Notifications</h2><p class="muted">New booking and confirmation alerts are configured for:</p><b>mindresettravel@gmail.com</b><br><b>fahimfoysal.seo@gmail.com</b><br><b>fardinahmedyt007@gmail.com</b><p class="muted">Customer notification goes to the email entered in the form. Email sending requires a verified sender and Resend API key in Supabase Secrets.</p></section>
 <section class="panel" style="margin-top:18px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>All Bookings & Payment Verification</h2><button class="btn dark" id="refreshBookings">Refresh</button></div>
 <div id="bookingDashboard" style="overflow:auto;margin-top:12px">Loading bookings...</div>
@@ -76,16 +83,23 @@ async function loadProfile(){
  if(error){msg('Company profile load failed: '+error.message);return}
  if(!data)return;
  $('profileCompany').value=data.company_name||'';
- $('profileCeo').value=data.ceo_name||'';
- $('profileCoo').value=data.coo_name||'';
- $('profilePhone').value=data.contact_phone||'';
- $('profileEmail').value=data.contact_email||'';
- $('profileWebsite').value=data.website||'';
+ $('profileCeo').value=data.ceo_name||'Fh Fahim Foysal'; $('profileCoo').value=data.coo_name||'Fardin Ahmed Apurbo';
+ $('profilePhone').value=data.contact_phone||''; $('profileEmail').value=data.contact_email||''; $('profileWebsite').value=data.website||'';
+ $('profileCeoEmail').value=data.ceo_email||'fahim@mindresettravels.com'; $('profileCeoPhone').value=data.ceo_phone||'01516555850';
+ $('profileCooEmail').value=data.coo_email||'apurbo@mindresettravels.com'; $('profileCooPhone').value=data.coo_phone||'01965096946';
+ $('profileCeoPreview').src=data.ceo_photo_url||''; $('profileCooPreview').src=data.coo_photo_url||'';
+ $('profileCeoPhoto').onchange=()=>{const f=$('profileCeoPhoto').files[0];if(f)$('profileCeoPreview').src=URL.createObjectURL(f)};
+ $('profileCooPhoto').onchange=()=>{const f=$('profileCooPhoto').files[0];if(f)$('profileCooPreview').src=URL.createObjectURL(f)};
 }
 $('saveProfile').onclick=async()=>{
- const patch={company_name:$('profileCompany').value.trim(),ceo_name:$('profileCeo').value.trim(),coo_name:$('profileCoo').value.trim(),contact_phone:$('profilePhone').value.trim(),contact_email:$('profileEmail').value.trim(),website:$('profileWebsite').value.trim(),updated_at:new Date().toISOString()};
- const {error}=await sb.from('company_profile').upsert({id:true,...patch},{onConflict:'id'});
- msg(error?'Profile save failed: '+error.message:'Company profile saved.');
+ const button=$('saveProfile');button.disabled=true;
+ try{
+  const patch={company_name:$('profileCompany').value.trim(),ceo_name:$('profileCeo').value.trim(),coo_name:$('profileCoo').value.trim(),contact_phone:$('profilePhone').value.trim(),contact_email:$('profileEmail').value.trim(),website:$('profileWebsite').value.trim(),ceo_email:$('profileCeoEmail').value.trim(),ceo_phone:$('profileCeoPhone').value.trim(),coo_email:$('profileCooEmail').value.trim(),coo_phone:$('profileCooPhone').value.trim(),updated_at:new Date().toISOString()};
+  for(const [input,col,folder] of [['profileCeoPhoto','ceo_photo_url','ceo'],['profileCooPhoto','coo_photo_url','coo']]){
+   const file=$(input).files[0];if(file){if(file.size>5*1024*1024)throw new Error('Profile photo must be 5 MB or less.');const path=folder+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:up}=await sb.storage.from('obs-profile-photos').upload(path,file,{upsert:true,contentType:file.type});if(up)throw up;patch[col]=sb.storage.from('obs-profile-photos').getPublicUrl(path).data.publicUrl;}
+  }
+  const {error}=await sb.from('company_profile').upsert({id:true,...patch},{onConflict:'id'});if(error)throw error;msg('Company & leadership profiles saved.');
+ }catch(e){msg('Profile save failed: '+e.message)}finally{button.disabled=false}
 };
 async function loadInfoSubmissions(){
  const root=$('infoSubmissions');root.textContent='Loading...';
@@ -104,7 +118,7 @@ async function loadInfoSubmissions(){
 $('refreshInfo').onclick=loadInfoSubmissions;
 async function loadBookingDashboard(){
  const root=$('bookingDashboard');root.textContent='Loading bookings...';
- const {data:rows,error}=await sb.from('bookings').select('id,booking_code,customer_name,mobile,email,address,total_amount,amount_paid,due_amount,status,created_at,departure_id').order('created_at',{ascending:false}).limit(200);
+ const {data:rows,error}=await sb.from('bookings').select('id,booking_code,customer_name,mobile,email,address,total_amount,amount_paid,due_amount,status,created_at,departure_id,payment_method,transaction_reference').order('created_at',{ascending:false}).limit(200);
  if(error){root.textContent='Booking load failed: '+error.message;return}
  if(!rows?.length){root.textContent='No bookings yet.';return}
  const ids=rows.map(x=>x.id);
@@ -125,14 +139,14 @@ async function loadBookingDashboard(){
   const ss=seats.filter(x=>x.booking_id===b.id);
   cell(ss.map(x=>(x.bus_seats?.seat_label||'Seat')+' — '+x.passenger_name).join('\n')||'—');
   const pp=pays.filter(x=>x.booking_id===b.id);
-  cell(pp.map(x=>x.payment_method.toUpperCase()+' ৳'+x.amount_paid+' · '+x.transaction_last4+' · '+x.verification_status).join('\n')||'No online payment submitted');
+  cell((b.payment_method||'').toUpperCase()+' · Ref: '+(b.transaction_reference||'—')+'\n'+(pp.map(x=>x.payment_method.toUpperCase()+' ৳'+x.amount_paid+' · '+x.transaction_last4+' · '+x.verification_status).join('\n')||'No payment submitted'));
   cell('৳'+b.total_amount+' / ৳'+b.amount_paid+' / ৳'+b.due_amount);
   const action=cell(b.status);
   const confirm=document.createElement('button');confirm.className='btn';confirm.textContent='Confirm Booking';confirm.style.margin='3px';
   confirm.onclick=async()=>{
    if(pp.length){const {error}=await sb.from('payment_submissions').update({verification_status:'verified',verified_at:new Date().toISOString()}).eq('booking_id',b.id);if(error){msg('Payment verification failed: '+error.message);return}}
    const {error}=await sb.from('bookings').update({status:'confirmed'}).eq('id',b.id);
-   if(error)msg('Confirm failed: '+error.message);else{msg('Booking '+b.booking_code+' confirmed.');await loadBookingDashboard()}
+   if(error)msg('Confirm failed: '+error.message);else{const nr=await fetch('https://kyscotvdhnlxujldgxrs.supabase.co/functions/v1/send-booking-notification',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_wGzRjYkxMP-xe_onhf7kvw_8RyaAZDx'},body:JSON.stringify({booking_id:b.id,event:'confirmed'})});const nd=await nr.json().catch(()=>({}));msg('Booking '+b.booking_code+' confirmed. Email: '+(nd.email_status||nd.error||'check configuration'));await loadBookingDashboard()}
   };
   const cancel=document.createElement('button');cancel.className='btn dark';cancel.textContent='Cancel';cancel.style.margin='3px';
   cancel.onclick=async()=>{const {error}=await sb.from('bookings').update({status:'cancelled'}).eq('id',b.id);if(error)msg(error.message);else await loadBookingDashboard()};
