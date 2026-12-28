@@ -1,1 +1,4 @@
 / /admin.html 302
+/booking /join-the-trip1 301
+/booking/ /join-the-trip1 301
+/booking/* /join-the-trip1 301
