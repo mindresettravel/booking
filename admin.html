@@ -1,175 +1,24 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mind Reset Travel | Admin Settings</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px;border-bottom:1px solid #e5ebf1;text-align:left;white-space:pre-line;vertical-align:top}th{background:#f6f9fb;color:#52657a}select{padding:7px;border:1px solid #d7e0e9;border-radius:7px}body{margin:0;background:#f3f6fa;color:#14243a;font-family:'Hind Siliguri',sans-serif}.wrap{max-width:1000px;margin:auto;padding:20px}.head{background:#071b35;color:white;padding:22px;border-radius:16px}.head h1{margin:0}.panel{background:#fff;border:1px solid #e5ebf1;border-radius:16px;padding:20px;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.slot{border:1px solid #e5ebf1;border-radius:14px;padding:15px}.slot h3{margin:0 0 12px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-weight:600;font-size:14px}.field input,.field textarea{width:100%;padding:10px;border:1px solid #d7e0e9;border-radius:9px;font:inherit}.preview{height:130px;background:#eef3f6;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#64748b}.preview img{width:100%;height:100%;object-fit:cover}.btn{background:#16a36a;color:white;border:0;border-radius:9px;padding:11px 17px;font:700 15px inherit;cursor:pointer}.btn.dark{background:#071b35}.hidden{display:none!important}.msg{padding:12px;border-radius:9px;background:#edf7f0;margin:12px 0}.muted{color:#68778a;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:14px}}
-</style></head><body><main class="wrap"><header class="head" style="display:flex;align-items:center;gap:14px"><div style="width:76px;height:76px;display:grid;place-items:center;background:#fff;color:#071b35;border-radius:12px;font:800 22px Inter">MRT</div><div><h1>Mind Reset Travel — OBS Settings</h1><div>Online Booking System · ৬টি Tour Package Slot পরিচালনা করুন।</div></div></header><section class="panel" id="loginbox"><h2>Admin Login</h2><div class="grid"><div class="field"><label>Email</label><input id="email" type="email"></div><div class="field"><label>Password</label><input id="password" type="password"></div></div><button class="btn dark" id="login">Login</button><p class="muted">শুধু অনুমোদিত Admin account দিয়ে প্রবেশ করা যাবে।</p></section><section class="panel hidden" id="editor"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>৬টি Slot Settings</h2><button class="btn dark" id="logout">Logout</button></div><div id="message" class="msg hidden"></div><section class="panel" style="margin:16px 0;background:#f8fbfd"><h2>Admin: Reserve Seats</h2><p class="muted">কাস্টমারের হয়ে Admin নিজে Seat বুক করে রাখতে পারবেন।</p><div class="grid"><div class="field"><label>Departure</label><select id="reserveDeparture"><option value="">Select departure</option></select></div><div class="field"><label>Customer Name</label><input id="reserveName"></div><div class="field"><label>Mobile Number</label><input id="reserveMobile"></div><div class="field"><label>Email (optional)</label><input id="reserveEmail" type="email"></div><div class="field"><label>Address</label><input id="reserveAddress"></div><div class="field"><label>Amount Paid (optional)</label><input id="reservePaid" type="number" min="0" value="0"></div></div><div class="field"><label>Choose Seats (up to 10)</label><div id="reserveSeats" class="grid"></div></div><div id="reservePassengers"></div><button class="btn" id="reserveSave">Save Admin Booking</button><div id="reserveMessage" class="msg hidden"></div></section>
-<section class="panel" style="margin-top:18px">
-<h2>Company & Leadership Profile Settings</h2><p class="muted">Customer-এর Thank You page-এ CEO ও COO-এর তথ্য এবং Profile Picture দেখাবে। ছবি পরে এখান থেকে Upload করতে পারবেন।</p>
-<div class="grid">
-<div class="field"><label>Company Name</label><input id="profileCompany"></div>
-<div class="field"><label>Contact Phone</label><input id="profilePhone"></div>
-<div class="field"><label>Contact Email</label><input id="profileEmail" type="email"></div>
-<div class="field"><label>Website</label><input id="profileWebsite"></div>
-<div class="field"><label>CEO Name</label><input id="profileCeo"></div>
-<div class="field"><label>CEO Email</label><input id="profileCeoEmail" type="email"></div>
-<div class="field"><label>CEO Phone</label><input id="profileCeoPhone"></div>
-<div class="field"><label>CEO Profile Picture</label><input id="profileCeoPhoto" type="file" accept="image/png,image/jpeg,image/webp"><img id="profileCeoPreview" style="width:76px;height:76px;object-fit:cover;border-radius:50%"></div>
-<div class="field"><label>COO Name</label><input id="profileCoo"></div>
-<div class="field"><label>COO Email</label><input id="profileCooEmail" type="email"></div>
-<div class="field"><label>COO Phone</label><input id="profileCooPhone"></div>
-<div class="field"><label>COO Profile Picture</label><input id="profileCooPhoto" type="file" accept="image/png,image/jpeg,image/webp"><img id="profileCooPreview" style="width:76px;height:76px;object-fit:cover;border-radius:50%"></div>
-</div><button class="btn" id="saveProfile">Save Company & Leadership Profiles</button>
-</section>
-<section class="panel"><h2>Admin Email Notifications</h2><p class="muted">New booking and confirmation alerts are configured for:</p><b>mindresettravel@gmail.com</b><br><b>fahimfoysal.seo@gmail.com</b><br><b>fardinahmedyt007@gmail.com</b><p class="muted">Customer notification goes to the email entered in the form. Email sending requires a verified sender and Resend API key in Supabase Secrets.</p></section>
-<section class="panel" style="margin-top:18px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>All Bookings & Payment Verification</h2><button class="btn dark" id="refreshBookings">Refresh</button></div>
-<div id="bookingDashboard" style="overflow:auto;margin-top:12px">Loading bookings...</div>
-</section>
-<section class="panel" style="margin-top:18px;display:none">
-<h2>Bus, Seats & Departure Setup</h2><p class="muted">প্রথমে Bus তৈরি হবে, এরপর 2+2 সিটের লেআউট ও Departure তৈরি হবে।</p>
-<div class="grid">
-<div class="field"><label>Tour Package</label><select id="setupPackage"></select></div>
-<div class="field"><label>Bus Name</label><input id="setupBusName" placeholder="e.g. Green Line 01"></div>
-<div class="field"><label>Bus Type</label><input id="setupBusType" placeholder="AC Sleeper / Business Class"></div>
-<div class="field"><label>Total Seats</label><input id="setupSeatCount" type="number" min="4" max="60" value="40"></div>
-<div class="field"><label>Departure Date & Time</label><input id="setupDeparture" type="datetime-local"></div>
-<div class="field"><label>Return Date & Time (optional)</label><input id="setupReturn" type="datetime-local"></div>
-</div>
-<button class="btn" id="createDeparture">Create Bus + Seats + Departure</button><div id="setupMessage" class="msg hidden"></div>
-</section>
-<section class="panel" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>OBS Information Submissions</h2><button class="btn dark" id="refreshSubmissions">Refresh</button></div><p class="muted">৬টি Slot থেকে জমা হওয়া Customer Information ও Payment Details এখানে দেখা যাবে।</p><div id="submissionDashboard" style="overflow:auto">Loading...</div></section>
-<section class="panel" style="margin-top:18px">
-<h2>Admin Password Change</h2><div class="grid"><div class="field"><label>New Password (minimum 8 characters)</label><input id="newAdminPassword" type="password" minlength="8"></div><div class="field"><label>Confirm New Password</label><input id="confirmAdminPassword" type="password" minlength="8"></div></div><button class="btn dark" id="changeAdminPassword">Update Password</button>
-</section>
-<div id="slots" class="grid"></div></section></main>
-<script type="module">import{createClient}from'https://esm.sh/@supabase/supabase-js@2.49.1';const sb=createClient('https://kyscotvdhnlxujldgxrs.supabase.co','sb_publishable_wGzRjYkxMP-xe_onhf7kvw_8RyaAZDx');const ADMIN_SLOT_URLS=Array.from({length:6},(_,i)=>`https://mindresettravelbooking.pages.dev/join-the-trip${i+1}`);const $=id=>document.getElementById(id);let user=null;function msg(t){$('message').textContent=t;$('message').classList.remove('hidden')}async function load(){const{data,error}=await sb.from('tour_packages').select('id,title,destination,description,price_per_person,cover_image_url,booking_page_no,booking_url,is_active').order('booking_page_no');if(error){msg(error.message);return}const rows=data||[];$('slots').innerHTML='';for(let n=1;n<=6;n++){const p=rows.find(x=>Number(x.booking_page_no)===n);if(!p)continue;const el=document.createElement('article');el.className='slot';el.innerHTML='<h3>Slot '+n+' · /join-the-trip'+n+'</h3><div class="preview" id="preview'+n+'">Image Preview</div><div class="field"><label>Package Title</label><input id="title'+n+'"></div><div class="field"><label>Destination</label><input id="dest'+n+'"></div><div class="field"><label>Image URL</label><input id="image'+n+'" placeholder="https://..."></div><div class="field"><label>Customer Form URL</label><input id="url'+n+'" readonly></div><div class="field"><label>Description</label><textarea id="desc'+n+'" rows="2"></textarea></div><div class="field"><label>Price per Person (BDT)</label><input id="price'+n+'" type="number" min="0"></div><div class="field"><label><input id="active'+n+'" type="checkbox" style="width:auto"> Website-এ প্রকাশ করুন</label></div><button class="btn" id="save'+n+'">Save Slot '+n+'</button>'; $('slots').append(el);$('title'+n).value=p.title||'';$('dest'+n).value=p.destination||'';$('image'+n).value=p.cover_image_url||'';$('url'+n).value=ADMIN_SLOT_URLS[n-1];$('url'+n).title='Slot '+n+' customer form URL';$('desc'+n).value=p.description||'';$('price'+n).value=p.price_per_person||0;$('active'+n).checked=!!p.is_active;const preview=()=>{$('preview'+n).innerHTML=$('image'+n).value?'<img src="'+$('image'+n).value.replace(/"/g,'&quot;')+'" alt="">':'Image Preview'};$('image'+n).oninput=preview;preview();$('save'+n).onclick=async()=>{const patch={title:$('title'+n).value.trim(),destination:$('dest'+n).value.trim()||'Bangladesh',cover_image_url:$('image'+n).value.trim()||null,booking_url:ADMIN_SLOT_URLS[n-1],description:$('desc'+n).value.trim(),price_per_person:Number($('price'+n).value||0),is_active:$('active'+n).checked};if(!patch.title){msg('Slot '+n+': Title লিখুন।');return}const{error}=await sb.from('tour_packages').update(patch).eq('id',p.id);if(error)msg('Slot '+n+' save হয়নি: '+error.message);else msg('Slot '+n+' সফলভাবে Save হয়েছে। Website refresh করলে পরিবর্তন দেখা যাবে।')}}} 
-async function setupReserve(){
- const [d,p]=await Promise.all([sb.from('departures').select('id,package_id,bus_id,departure_at').order('departure_at'),sb.from('tour_packages').select('id,title,price_per_person')]);
- if(d.error||p.error){$('reserveMessage').textContent=(d.error||p.error).message;$('reserveMessage').classList.remove('hidden');return}
- const pm=new Map((p.data||[]).map(x=>[x.id,x]));
- window.reserveDeps=d.data||[];
- $('reserveDeparture').innerHTML='<option value="">Select departure</option>'+window.reserveDeps.map(x=>'<option value="'+x.id+'">'+(pm.get(x.package_id)?.title||'Tour')+' · '+new Date(x.departure_at).toLocaleString()+'</option>').join('');
- $('reserveDeparture').onchange=loadReserveSeats;
-}
-let reserveSeatRows=[];
-async function loadReserveSeats(){
- const dep=window.reserveDeps.find(x=>x.id===$('reserveDeparture').value);
- $('reserveSeats').innerHTML='';$('reservePassengers').innerHTML='';if(!dep)return;
- const [s,b]=await Promise.all([sb.from('bus_seats').select('id,seat_label').eq('bus_id',dep.bus_id).eq('is_active',true).order('seat_label'),sb.rpc('get_public_booked_seats',{p_departure_id:dep.id})]);
- if(s.error||b.error){$('reserveMessage').textContent=(s.error||b.error).message;$('reserveMessage').classList.remove('hidden');return}
- const busy=new Set((b.data||[]).map(x=>typeof x==='string'?x:x.seat_id));reserveSeatRows=(s.data||[]).filter(x=>!busy.has(x.id));
- $('reserveSeats').innerHTML='';
- reserveSeatRows.forEach(x=>{const label=document.createElement('label');label.style.cssText='padding:8px;border:1px solid #dce5ed;border-radius:8px;background:white';label.innerHTML='<input type="checkbox" value="'+x.id+'" style="width:auto"> '+x.seat_label;$('reserveSeats').append(label)});
- $('reserveSeats').querySelectorAll('input').forEach(c=>c.onchange=renderReservePassengers);
-}
-function renderReservePassengers(){
- const ids=[...$('reserveSeats').querySelectorAll('input:checked')].map(x=>x.value);
- if(ids.length>10){$('reserveSeats').querySelector('input[value="'+ids[ids.length-1]+'"]').checked=false;return}
- $('reservePassengers').innerHTML='';
- ids.forEach((id,i)=>{const seat=reserveSeatRows.find(x=>x.id===id);const box=document.createElement('div');box.className='slot';box.innerHTML='<b>Seat '+seat.seat_label+'</b><div class="grid"><div class="field"><label>Passenger name</label><input data-rname="'+id+'"></div><div class="field"><label>Gender</label><select data-rgender="'+id+'"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select></div></div>';$('reservePassengers').append(box)});
-}
-$('reserveSave').onclick=async()=>{
- const dep=$('reserveDeparture').value,ids=[...$('reserveSeats').querySelectorAll('input:checked')].map(x=>x.value);
- const customer_name=$('reserveName').value.trim(),mobile=$('reserveMobile').value.trim(),address=$('reserveAddress').value.trim(),email=$('reserveEmail').value.trim(),amount_paid=Number($('reservePaid').value||0);
- const seats=ids.map(id=>({seat_id:id,passenger_name:document.querySelector('[data-rname="'+id+'"]').value.trim(),passenger_gender:document.querySelector('[data-rgender="'+id+'"]').value}));
- if(!dep||!customer_name||!mobile||!address||!ids.length||seats.some(x=>!x.passenger_name||!x.passenger_gender)){alert('Departure, customer details and every passenger name/gender are required.');return}
- $('reserveSave').disabled=true;
- const {data,error}=await sb.rpc('admin_create_tour_booking',{p_payload:{departure_id:dep,customer_name,mobile,email,address,amount_paid,seats}});
- $('reserveSave').disabled=false;
- $('reserveMessage').textContent=error?'Booking failed: '+error.message:'Admin booking saved. Code: '+data.booking_code+' (Pending)';
- $('reserveMessage').classList.remove('hidden');
- if(!error){$('reserveName').value='';$('reserveMobile').value='';$('reserveEmail').value='';$('reserveAddress').value='';$('reservePaid').value='0';await loadReserveSeats();}
-};
-
-async function loadProfile(){
- const {data,error}=await sb.from('company_profile').select('*').eq('id',true).maybeSingle();
- if(error){msg('Company profile load failed: '+error.message);return}
- if(!data)return;
- $('profileCompany').value=data.company_name||'';
- $('profileCeo').value=data.ceo_name||'Fh Fahim Foysal'; $('profileCoo').value=data.coo_name||'Fardin Ahmed Apurbo';
- $('profilePhone').value=data.contact_phone||''; $('profileEmail').value=data.contact_email||''; $('profileWebsite').value=data.website||'';
- $('profileCeoEmail').value=data.ceo_email||'fahim@mindresettravels.com'; $('profileCeoPhone').value=data.ceo_phone||'01516555850';
- $('profileCooEmail').value=data.coo_email||'apurbo@mindresettravels.com'; $('profileCooPhone').value=data.coo_phone||'01965096946';
- $('profileCeoPreview').src=data.ceo_photo_url||''; $('profileCooPreview').src=data.coo_photo_url||'';
- $('profileCeoPhoto').onchange=()=>{const f=$('profileCeoPhoto').files[0];if(f)$('profileCeoPreview').src=URL.createObjectURL(f)};
- $('profileCooPhoto').onchange=()=>{const f=$('profileCooPhoto').files[0];if(f)$('profileCooPreview').src=URL.createObjectURL(f)};
-}
-$('saveProfile').onclick=async()=>{
- const button=$('saveProfile');button.disabled=true;
- try{
-  const patch={company_name:$('profileCompany').value.trim(),ceo_name:$('profileCeo').value.trim(),coo_name:$('profileCoo').value.trim(),contact_phone:$('profilePhone').value.trim(),contact_email:$('profileEmail').value.trim(),website:$('profileWebsite').value.trim(),ceo_email:$('profileCeoEmail').value.trim(),ceo_phone:$('profileCeoPhone').value.trim(),coo_email:$('profileCooEmail').value.trim(),coo_phone:$('profileCooPhone').value.trim(),updated_at:new Date().toISOString()};
-  for(const [input,col,folder] of [['profileCeoPhoto','ceo_photo_url','ceo'],['profileCooPhoto','coo_photo_url','coo']]){
-   const file=$(input).files[0];if(file){if(file.size>5*1024*1024)throw new Error('Profile photo must be 5 MB or less.');const path=folder+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:up}=await sb.storage.from('obs-profile-photos').upload(path,file,{upsert:true,contentType:file.type});if(up)throw up;patch[col]=sb.storage.from('obs-profile-photos').getPublicUrl(path).data.publicUrl;}
-  }
-  const {error}=await sb.from('company_profile').upsert({id:true,...patch},{onConflict:'id'});if(error)throw error;msg('Company & leadership profiles saved.');
- }catch(e){msg('Profile save failed: '+e.message)}finally{button.disabled=false}
-};
-async function loadBookingDashboard(){
- const root=$('bookingDashboard');root.textContent='Loading bookings...';
- const {data:rows,error}=await sb.from('bookings').select('id,booking_code,customer_name,mobile,email,address,total_amount,amount_paid,due_amount,status,created_at,departure_id,payment_method,transaction_reference').order('created_at',{ascending:false}).limit(200);
- if(error){root.textContent='Booking load failed: '+error.message;return}
- if(!rows?.length){root.textContent='No bookings yet.';return}
- const ids=rows.map(x=>x.id);
- const [payRes,seatRes]=await Promise.all([
-  sb.from('payment_submissions').select('id,booking_id,payment_method,amount_paid,transaction_last4,screenshot_path,verification_status,submitted_at').in('booking_id',ids),
-  sb.from('booking_seats').select('booking_id,passenger_name,passenger_gender,seat_id,bus_seats(seat_label)').in('booking_id',ids)
- ]);
- if(payRes.error||seatRes.error){root.textContent=(payRes.error||seatRes.error).message;return}
- const pays=payRes.data||[], seats=seatRes.data||[];
- const table=document.createElement('table');
- table.innerHTML='<thead><tr><th>Booking / Date</th><th>Customer</th><th>Seats / Passengers</th><th>Payment</th><th>Total / Paid / Due</th><th>Status / Action</th></tr></thead><tbody></tbody>';
- const body=table.querySelector('tbody');
- for(const b of rows){
-  const tr=document.createElement('tr');
-  const cell=(v)=>{const td=document.createElement('td');td.textContent=v;tr.append(td);return td};
-  cell(b.booking_code+'\n'+new Date(b.created_at).toLocaleString());
-  cell(b.customer_name+'\n'+b.mobile+'\n'+(b.email||'')+'\n'+b.address);
-  const ss=seats.filter(x=>x.booking_id===b.id);
-  cell(ss.map(x=>(x.bus_seats?.seat_label||'Seat')+' — '+x.passenger_name).join('\n')||'—');
-  const pp=pays.filter(x=>x.booking_id===b.id);
-  cell((b.payment_method||'').toUpperCase()+' · Ref: '+(b.transaction_reference||'—')+'\n'+(pp.map(x=>x.payment_method.toUpperCase()+' ৳'+x.amount_paid+' · '+x.transaction_last4+' · '+x.verification_status).join('\n')||'No payment submitted'));
-  cell('৳'+b.total_amount+' / ৳'+b.amount_paid+' / ৳'+b.due_amount);
-  const action=cell(b.status);
-  const confirm=document.createElement('button');confirm.className='btn';confirm.textContent='Confirm Booking';confirm.style.margin='3px';
-  confirm.onclick=async()=>{
-   if(pp.length){const {error}=await sb.from('payment_submissions').update({verification_status:'verified',verified_at:new Date().toISOString()}).eq('booking_id',b.id);if(error){msg('Payment verification failed: '+error.message);return}}
-   const {error}=await sb.from('bookings').update({status:'confirmed'}).eq('id',b.id);
-   if(error)msg('Confirm failed: '+error.message);else{const nr=await fetch('https://kyscotvdhnlxujldgxrs.supabase.co/functions/v1/send-booking-notification',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_wGzRjYkxMP-xe_onhf7kvw_8RyaAZDx'},body:JSON.stringify({booking_id:b.id,event:'confirmed'})});const nd=await nr.json().catch(()=>({}));msg('Booking '+b.booking_code+' confirmed. Email: '+(nd.email_status||nd.error||'check configuration'));await loadBookingDashboard()}
-  };
-  const cancel=document.createElement('button');cancel.className='btn dark';cancel.textContent='Cancel';cancel.style.margin='3px';
-  cancel.onclick=async()=>{const {error}=await sb.from('bookings').update({status:'cancelled'}).eq('id',b.id);if(error)msg(error.message);else await loadBookingDashboard()};
-  const note=document.createElement('button');note.className='btn dark';note.textContent='View proof';note.style.margin='3px';
-  note.onclick=async()=>{const p=pp.find(x=>x.screenshot_path);if(!p){alert('No payment screenshot uploaded.');return}const {data,error}=await sb.storage.from('payment-proofs').createSignedUrl(p.screenshot_path,300);if(error)alert(error.message);else window.open(data.signedUrl,'_blank','noopener')};
-  action.append(document.createElement('br'),confirm,cancel,note);
-  body.append(tr);
- }
- root.innerHTML='';root.append(table);
-}
-$('refreshBookings').onclick=loadBookingDashboard;
-async function loadSetupPackages(){
- const {data,error}=await sb.from('tour_packages').select('id,title').order('booking_page_no');
- if(error){$('setupMessage').textContent=error.message;$('setupMessage').classList.remove('hidden');return}
- $('setupPackage').innerHTML=(data||[]).map(p=>'<option value="'+p.id+'">'+p.title+'</option>').join('');
-}
-$('createDeparture').onclick=async()=>{
- const package_id=$('setupPackage').value,name=$('setupBusName').value.trim(),bus_type=$('setupBusType').value.trim(),count=Number($('setupSeatCount').value),departure_at=$('setupDeparture').value,return_at=$('setupReturn').value;
- const out=$('setupMessage');out.classList.remove('hidden');
- if(!package_id||!name||!count||count<4||count>60||!departure_at){out.textContent='Package, Bus name, 4–60 seats and departure date are required.';return}
- $('createDeparture').disabled=true;
- try{
-  const {data:bus,error:be}=await sb.from('buses').insert({name,bus_type,total_seats:count,seat_layout:{type:'2x2'}}).select('id').single();if(be)throw be;
-  const seatRows=Array.from({length:count},(_,i)=>({bus_id:bus.id,seat_label:String.fromCharCode(65+Math.floor(i/4))+(i%4+1),seat_row:Math.floor(i/4)+1,seat_column:i%4+1,seat_type:'standard',is_active:true}));
-  const {error:se}=await sb.from('bus_seats').insert(seatRows);if(se)throw se;
-  const {error:de}=await sb.from('departures').insert({package_id,bus_id:bus.id,departure_at:new Date(departure_at).toISOString(),return_at:return_at?new Date(return_at).toISOString():null,booking_open:true});if(de)throw de;
-  out.textContent='Bus, '+count+' seats and Departure created successfully.';
-  $('setupBusName').value='';$('setupBusType').value='';await setupReserve();
- }catch(e){out.textContent='Setup failed: '+e.message}
- finally{$('createDeparture').disabled=false}
-};
-$('changeAdminPassword').onclick=async()=>{
- const p=$('newAdminPassword').value,q=$('confirmAdminPassword').value;
- if(p.length<8||p!==q){alert('Passwords must match and contain at least 8 characters.');return}
- const {error}=await sb.auth.updateUser({password:p});
- if(error)alert('Password update failed: '+error.message);else{alert('Admin password updated successfully.');$('newAdminPassword').value='';$('confirmAdminPassword').value=''}
-};
-async function loadSubmissions(){const root=$('submissionDashboard');root.textContent='Loading...';const {data:rows,error}=await sb.from('slot_information_submissions').select('id,submission_code,package_page_no,mobile,email,address,selected_seats,passengers,payment_method,amount_paid,transaction_reference,status,created_at,tour_packages(title,price_per_person)').order('created_at',{ascending:false}).limit(300);if(error){root.textContent='Could not load submissions: '+error.message;return}if(!rows?.length){root.textContent='No information submissions yet.';return}const table=document.createElement('table');table.innerHTML='<thead><tr><th>Code / Date</th><th>Slot / Package</th><th>Contact</th><th>Seats / Passengers</th><th>Payment</th><th>Status</th></tr></thead><tbody></tbody>';for(const r of rows){const tr=document.createElement('tr');const cell=v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);return td};cell(r.submission_code+'\n'+new Date(r.created_at).toLocaleString());cell('Slot '+r.package_page_no+'\n'+(r.tour_packages?.title||''));cell(r.mobile+'\n'+(r.email||'')+'\n'+r.address);cell((r.selected_seats||[]).map(x=>x.seat_label).join(', ')+'\n'+(r.passengers||[]).map(x=>x.name+' ('+x.gender+')').join('\n'));cell(String(r.payment_method||'').toUpperCase()+' · ৳'+r.amount_paid+'\nRef: '+(r.transaction_reference||'—'));const st=cell(r.status);const sel=document.createElement('select');['new','reviewed','contacted','closed'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v.toUpperCase();sel.append(o)});sel.value=r.status;sel.onchange=async()=>{const {error}=await sb.from('slot_information_submissions').update({status:sel.value}).eq('id',r.id);if(error){alert('Status update failed: '+error.message);sel.value=r.status}else r.status=sel.value};st.append(document.createElement('br'),sel);table.querySelector('tbody').append(tr)}root.innerHTML='';root.append(table)}
-$('refreshSubmissions').onclick=loadSubmissions;
-$('login').onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){alert(error.message);return}const{data:row,error:check}=await sb.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();if(check||!row){await sb.auth.signOut();alert('এই account Admin হিসেবে অনুমোদিত নয়।');return}user=data.user;$('loginbox').classList.add('hidden');$('editor').classList.remove('hidden');await load();await setupReserve();await loadProfile();await loadBookingDashboard();await loadSetupPackages();await loadSubmissions()};$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};</script></body></html>
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mind Reset Travel | Admin</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#14243a;font-family:'Hind Siliguri',sans-serif}.wrap{max-width:1050px;margin:auto;padding:18px}.head,.panel,.slot{background:white;border:1px solid #e4eaf0;border-radius:15px;padding:18px;margin-bottom:15px}.head{background:#071b35;color:white}.head h1{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin:10px 0}.field label{display:block;font-weight:700;margin-bottom:5px}.field input{width:100%;padding:11px;border:1px solid #d7e0e9;border-radius:8px;font:inherit}.btn{border:0;border-radius:9px;background:#0a2b50;color:white;padding:11px 17px;font:700 14px Inter;cursor:pointer}.btn:disabled{opacity:.5}.muted{color:#6b7b8e;font-size:13px}.hidden{display:none!important}.msg{padding:11px;background:#eaf7ef;border-radius:8px;margin:10px 0}.seatgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.seat{padding:9px 2px;border:1px solid #a8ddbc;background:#e5f7eb;color:#147342;border-radius:7px;font-weight:700;cursor:pointer}.seat.on{background:#ffe8e8;border-color:#efbaba;color:#b83c43}@media(max-width:650px){.slots,.grid{grid-template-columns:1fr}.wrap{padding:10px}}
+</style></head><body><main class="wrap"><header class="head"><h1>Mind Reset Travel — Admin</h1><div>৬টি Tour Package Slot পরিচালনা</div></header>
+<section class="panel" id="loginBox"><h2>Admin Login</h2><div class="grid"><div class="field"><label>Email</label><input id="email" type="email" value="mindresettravel@gmail.com"></div><div class="field"><label>Password</label><input id="password" type="password"></div></div><button class="btn" id="login">Login</button><div id="loginMsg" class="msg hidden"></div></section>
+<section id="adminBox" class="hidden"><div class="panel" style="display:flex;justify-content:space-between;align-items:center"><h2>৬টি Slot</h2><button class="btn" id="logout">Logout</button></div><div id="message" class="msg hidden"></div><div id="slots" class="slots"></div>
+<section class="panel"><h2>Manual Seat Reservation</h2><p class="muted">Slot নির্বাচন করে আসন চাপলে Reserve/Release হবে। কোনো Bus বা Departure লাগবে না।</p><div class="field"><label>Slot</label><select id="seatSlot" style="padding:11px;border:1px solid #d7e0e9;border-radius:8px;width:100%;font:inherit"><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option><option value="4">Slot 4</option><option value="5">Slot 5</option><option value="6">Slot 6</option></select></div><div id="seatMessage" class="msg hidden"></div><div id="seatGrid" class="seatgrid"></div><p class="muted">লাল = Reserved · সবুজ = Available</p></section>
+<section class="panel"><h2>Admin Password Change</h2><div class="grid"><div class="field"><label>New Password (minimum 8 characters)</label><input id="newPass" type="password" minlength="8"></div><div class="field"><label>Confirm New Password</label><input id="confirmPass" type="password" minlength="8"></div></div><button class="btn" id="changePass">Update Password</button><div id="passMsg" class="msg hidden"></div></section></section></main>
+<script type="module">
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2.49.1';
+const sb=createClient('https://kyscotvdhnlxujldgxrs.supabase.co','sb_publishable_wGzRjYkxMP-xe_onhf7kvw_8RyaAZDx');
+const $=id=>document.getElementById(id),urls=Array.from({length:6},(_,i)=>'https://mindresettravelbooking.pages.dev/join-the-trip'+(i+1));
+let packages=[],reserved=new Set(),page=1;
+function note(id,t){$(id).textContent=t;$(id).classList.remove('hidden')}
+async function checkAdmin(user){const{data,error}=await sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error||!data)throw new Error('এই account Admin হিসেবে অনুমোদিত নয়।')}
+$('login').onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){note('loginMsg',error.message);return}try{await checkAdmin(data.user);$('loginBox').classList.add('hidden');$('adminBox').classList.remove('hidden');await loadPackages();await loadSeats()}catch(e){await sb.auth.signOut();note('loginMsg',e.message)}};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+async function loadPackages(){const{data,error}=await sb.from('tour_packages').select('id,title,price_per_person,cover_image_url,booking_page_no').order('booking_page_no');if(error)throw error;packages=data||[];$('slots').innerHTML='';for(let n=1;n<=6;n++){const p=packages.find(x=>Number(x.booking_page_no)===n);if(!p)continue;const card=document.createElement('article');card.className='slot';card.innerHTML='<h3>Slot '+n+'</h3><div class="field"><label>Title</label><input id="title'+n+'"></div><div class="field"><label>Image URL</label><input id="image'+n+'" placeholder="https://..."></div><div class="field"><label>Price (BDT)</label><input id="price'+n+'" type="number" min="0"></div><div class="field"><label>Customer Form URL</label><input readonly value="'+urls[n-1]+'"></div><button class="btn" id="save'+n+'">Save Slot '+n+'</button>'; $('slots').append(card);$('title'+n).value=p.title||'';$('image'+n).value=p.cover_image_url||'';$('price'+n).value=p.price_per_person||0;$('save'+n).onclick=async()=>{const title=$('title'+n).value.trim(),price=Number($('price'+n).value||0),image=$('image'+n).value.trim();if(!title||price<0){note('message','Slot '+n+': Title ও সঠিক Price দিন।');return}const{error}=await sb.from('tour_packages').update({title,price_per_person:price,cover_image_url:image||null,booking_url:urls[n-1]}).eq('id',p.id);note('message',error?'Slot '+n+' save হয়নি: '+error.message:'Slot '+n+' Save হয়েছে।');}}}
+async function loadSeats(){page=Number($('seatSlot').value);const{data,error}=await sb.from('slot_reserved_seats').select('seat_label').eq('package_page_no',page);if(error){note('seatMessage',error.message);return}reserved=new Set((data||[]).map(x=>x.seat_label));renderSeats()}
+function renderSeats(){$('seatGrid').innerHTML='';for(let i=0;i<40;i++){const label=String.fromCharCode(65+Math.floor(i/4))+(i%4+1),on=reserved.has(label),b=document.createElement('button');b.className='seat'+(on?' on':'');b.textContent=label+(on?' · Reserved':'');b.onclick=async()=>{b.disabled=true;let result;if(on)result=await sb.from('slot_reserved_seats').delete().eq('package_page_no',page).eq('seat_label',label);else result=await sb.from('slot_reserved_seats').insert({package_page_no:page,seat_label:label});b.disabled=false;if(result.error){note('seatMessage','Seat '+label+' update হয়নি: '+result.error.message);return}await loadSeats();note('seatMessage','Slot '+page+' · Seat '+label+(on?' Released':' Reserved')+' হয়েছে।')};$('seatGrid').append(b)}}
+$('seatSlot').onchange=loadSeats;
+$('changePass').onclick=async()=>{const a=$('newPass').value,b=$('confirmPass').value;if(a.length<8||a!==b){note('passMsg','Password কমপক্ষে ৮ অক্ষরের হতে হবে এবং দুইটি মিলতে হবে।');return}const{error}=await sb.auth.updateUser({password:a});note('passMsg',error?'Password change হয়নি: '+error.message:'Admin password সফলভাবে পরিবর্তন হয়েছে।');if(!error){$('newPass').value='';$('confirmPass').value=''}}
+const{data:{session}}=await sb.auth.getSession();if(session){try{await checkAdmin(session.user);$('loginBox').classList.add('hidden');$('adminBox').classList.remove('hidden');await loadPackages();await loadSeats()}catch{await sb.auth.signOut()}}
+</script></body></html>
