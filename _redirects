@@ -1,4 +1,7 @@
-/ /admin.html 302
-/booking /join-the-trip1 301
-/booking/ /join-the-trip1 301
-/booking/* /join-the-trip1 301
+/ /admin.html 200
+/join-the-trip1 /booking.html 200
+/join-the-trip2 /booking.html 200
+/join-the-trip3 /booking.html 200
+/join-the-trip4 /booking.html 200
+/join-the-trip5 /booking.html 200
+/join-the-trip6 /booking.html 200
